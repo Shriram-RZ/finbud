@@ -1,0 +1,79 @@
+# FinBud Backend - HTTP Test Suite (JetBrains HTTP Client)
+# How to use:
+# 1) Start MongoDB locally (default mongodb://localhost:27017) or set MONGO_URL.
+# 2) Optionally set CEREBRAS_API_KEY in .env for AI endpoints.
+# 3) Run: uvicorn main:app --reload
+# 4) In this file, click the "Run" gutter icon for each request (or all sequentially).
+# Swagger docs: http://127.0.0.1:8000/docs
+# NOTE: After Register, copy the created user id from /users/{id} or from Mongo (the alias flow doesn't return it).
+#       Replace REPLACE_USER_ID and REPLACE_EXPENSE_ID below with actual values when testing.
+
+### Health
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+### Register (returns JWT)
+POST http://127.0.0.1:8000/register
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "email": "alice@example.com",
+  "password": "Password123!",
+  "monthly_budget": 20000,
+  "goal_amount": 10000
+}
+
+### Login (returns JWT)
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "Password123!"
+}
+
+### Create Expense
+POST http://127.0.0.1:8000/expenses/
+Content-Type: application/json
+
+{
+  "user_id": "68da5069f1496b6300743b61",
+  "amount": 5000,
+  "category": "Dining",
+  "description": "Dinner with friends"
+}
+
+### List Expenses (alias)
+GET http://127.0.0.1:8000/get-expenses?user_id=REPLACE_USER_ID
+Accept: application/json
+
+### Set Goal (alias)
+POST http://127.0.0.1:8000/set-goal?user_id=REPLACE_USER_ID&monthly_budget=20000&goal_amount=10000
+Accept: application/json
+
+### Summary for date range (alias)
+GET http://127.0.0.1:8000/get-summary?user_id=REPLACE_USER_ID&start=2025-01-01T00:00:00&end=2025-12-31T23:59:59
+Accept: application/json
+
+### AI Chat (simple)
+POST http://127.0.0.1:8000/ai/chat
+Content-Type: application/json
+
+{
+  "user_id": "REPLACE_USER_ID",
+  "text": "How am I doing against my goal this month?"
+}
+
+### AI Status (diagnose provider availability)
+GET http://127.0.0.1:8000/ai/status
+Accept: application/json
+
+### AI Suggestion for created expense
+POST http://127.0.0.1:8000/ai/suggestion
+Content-Type: application/json
+
+{
+  "user_id": "REPLACE_USER_ID",
+  "expense_id": "REPLACE_EXPENSE_ID"
+}

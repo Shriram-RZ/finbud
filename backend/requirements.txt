@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+motor
+pydantic
+python-multipart
+aiohttp
+python-dotenv
+requests
+passlib[bcrypt]
+python-jose
+cerebras-cloud-sdk
